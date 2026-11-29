@@ -95,21 +95,6 @@ firmware/brcmfmac43456-sdio.bin/.txt  WiFi 固件 + NVRAM
 install.sh                            一键安装脚本
 ```
 
-## 关于 M.2 插槽(重要选购提示)
-
-实测结论(2026-11-29,PCIe 启用后用 B-key SATA 盘验证):
-
-- M.2 插槽为 **B-key**,物理上 NVMe(M-key)盘**插不进**;
-- 板上**没有 PCIe→SATA 桥接芯片**(插入 SATA 盘后 PCIe 链路训练超时,
-  因为 SATA 盘不是 PCIe 设备),且 RK3399 SoC 本身无 SATA 控制器;
-- **结论:M.2 SATA 盘永远无法使用;M.2 NVMe(M-key)盘插不进去。**
-  这个槽基本只能配 B-key PCIe 卡(少见)或 WWAN/4G 模块;
-- **NAS 存储建议直接走 USB3**:Type-C 口与 USB-A 口修复后均可正常使用
-  USB 硬盘盒 / USB SSD / USB 网卡;
-- `rk3399-leez-p710-fnos-pcie.dtb` 为 PCIe 启用实验版(status=okay),
-  保留备用(启动时链路训练失败会有约 1 秒延迟,无其他影响);
-  当前默认安装仍使用 `rk3399-leez-p710-fnos-host.dtb`。
-
 ## ⚠️ 注意
 
 - 仅适配 fnOS 内核 `6.18.18-trim`;fnOS 升级内核后需用新版本源码重新编译 WiFi 模块,
