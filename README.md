@@ -4,11 +4,11 @@
 > two independent problems in fnOS's trimmed kernel `6.18.18-trim`, solved with a
 > device-tree patch and an out-of-tree kernel module respectively.
 
-适配版本:fnOS 内核 `6.18.18-trim`(arm64)。已在实机验证:Type-C U盘识别、WiFi 连网均正常。
+适配版本:fnOS 内核 `6.18.18-trim`(arm64)。已在实机验证:Type-C 识别外设及U盘、WiFi 连网均正常。
 
 ---
 
-## 问题一:Type-C 口无法识别 U盘
+## 问题一:Type-C 口无法识别 外设/U盘
 
 ### 根因
 
