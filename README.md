@@ -105,3 +105,25 @@ install.sh                            一键安装脚本
 ## License
 
 GPL-2.0(模块与设备树源自 Linux 内核)
+
+## ⚠️ 重要更新:v2 dtb(2026-12-02,推荐所有用户使用)
+
+fnOS 升级到新内核 `6.18.18.c1276-trim` 后,原 v1 dtb 会导致 Type-C **完全失效**
+(dmesg 显示 `typec_fusb302: cannot register tcpm port` 永久 deferred)。
+
+- **原因**:TCPM 注册时沿"连接器 → dwc3"的设备树连线查找 usb-role-switch
+  提供者;新内核的 dwc3 在 `dr_mode=host` 下不再注册角色开关,
+  但 v1 dtb 里节点还带着 `usb-role-switch` 属性 → 永久 `-EPROBE_DEFER`
+- **修复**:`rk3399-leez-p710-fnos-host-v2.dtb`
+  —— 删除 dwc3 节点的 `usb-role-switch` 属性(host-only 用不到角色切换)
+- **同时修复**:"软重启后 U盘不识别、必须断电"的问题
+  (实测软重启后开机 4.5 秒自动枚举)
+- v2 与旧内核同样兼容;v1 文件保留仅供旧内核排障参考
+
+安装 v2:
+```bash
+scp rk3399-leez-p710-fnos-host-v2.dtb root@<设备IP>:/tmp/
+sudo cp /tmp/rk3399-leez-p710-fnos-host-v2.dtb /boot/dtb/rockchip/rk3399-leez-p710.dtb
+sudo reboot
+```
+(v2 dtb md5: `334c3acaf91f2270e30c1b99a8f62a60`)
