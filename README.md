@@ -127,3 +127,23 @@ sudo cp /tmp/rk3399-leez-p710-fnos-host-v2.dtb /boot/dtb/rockchip/rk3399-leez-p7
 sudo reboot
 ```
 (v2 dtb md5: `334c3acaf91f2270e30c1b99a8f62a60`)
+
+
+## 🆕 2026-12-02 更新:软重启后 USB-SATA 硬盘盒不识别 — VBUS 复位服务
+
+Type-C 插 USB-SATA 硬盘盒(Blueendless/JMS578 等)时,**软重启后盘不识别**
+(dmesg: `Device not responding to setup address` / `config descriptor too short`),
+断电重启或拔插才正常。
+
+- **根因**:软重启时 VBUS(GPIO2_A2)状态跨重启保留,桥芯片带旧状态进入新系统,
+  USB 枚举配置描述符读坏
+- **修复**:两个 systemd 服务(见 [`20261202/`](20261202/) 目录)
+  - `typec-vbus-drop`  — 关机/重启时给 VBUS 断电,让硬盘盒下次冷启动
+  - `typec-vbus-check` — 开机 20 秒后检查,仅当"CC 有设备但无磁盘"时
+    断电 10 秒复位兜底(正常挂载的盘绝不打扰)
+- **已实测**:软重启后系统自动恢复磁盘,无需断电/拔插
+- **安装**(拷贝 `20261202/` 到设备后):
+  ```bash
+  sudo bash 20261202/install-vbus-services.sh
+  ```
+- ⚠️ 注意:机械硬盘(如 1TB)需要约 10 秒断电才能完整复位;小 U盘/读卡器 2-3 秒即可
