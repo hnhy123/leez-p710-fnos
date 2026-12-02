@@ -1,0 +1,14 @@
+[Unit]
+Description=Drop Type-C VBUS at shutdown (so the USB-SATA bridge cold-starts next boot)
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target kexec.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/usr/local/bin/typec-vbus-drop.sh
+TimeoutStopSec=15
+
+[Install]
+WantedBy=shutdown.target reboot.target halt.target
