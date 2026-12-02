@@ -1,0 +1,13 @@
+[Unit]
+Description=Check Type-C at boot; power-cycle VBUS only if drive not enumerated
+After=multi-user.target
+ConditionPathExists=/sys/class/typec/port0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/typec-vbus-check.sh
+TimeoutStartSec=120
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
