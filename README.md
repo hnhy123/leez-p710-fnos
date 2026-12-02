@@ -60,7 +60,7 @@ Armbian 的 OTG 状态机时序恰好避开了该分支)。
 | `brcmutil.ko` / `brcmfmac.ko` | 主驱动(含 SDIO+BCDC 支持) |
 | `brcmfmac-wcc.ko` / `brcmfmac-bca.ko` / `brcmfmac-cyw.ko` | 厂商子模块(必须,wcc 对应 BCM4345) |
 | `firmware/brcmfmac43456-sdio.bin` | 固件,取自该板 Android 固件 `fw_bcm43456c5_ag.bin` |
-| `firmware/brcmfmac43456-sdio.txt` | 板级 NVRAM,取自该板 Android 固件 `nvram_ap6256.txt`(AP6256 V1.4) |
+| `firmware/brcmfmac43456-sdio.txt` | 板级 NVRAM,取自该板 Android 固件 `nvram_ap6256.txt`(AP6256 V1.4);**ccode=US**(覆盖 36-64 + 149-165 全部常用 5G 信道,DE 会丢 149+) |
 
 fnOS 自带 `cfg80211`/`mac80211`/`brcmfmac43456-sdio.clm_blob`,无需额外部署。
 
